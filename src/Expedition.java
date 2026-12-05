@@ -90,6 +90,96 @@ public class Expedition {
         return true;
     }
 
+    public String renderMap() {
+        if (status.equals("NOT_STARTED")) {
+            return "";
+        }
+        String result = "";
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[0].length; j++) {
+                if (i == row && j == column) {
+                    result += "@";
+                } else {
+                    result += map[i][j];
+                }
+                if (j < map[0].length - 1) {
+                    result += " ";
+                }
+            }
+            if (i < map.length - 1) {
+                result += "\n";
+            }
+        }
+        return result;
+    }
+
+    public String move(String direction) {
+        if (!status.equals("ACTIVE")) {
+            return "NOT_ACTIVE";
+        }
+        if (direction == null || (!direction.equals("R") && !direction.equals("U") && !direction.equals("L") && !direction.equals("D"))) {
+            return "INVALID_COMMAND";
+        }
+        int newrow = row;
+        int newcolumn = column;
+        if (direction.equals("U")) {
+            newrow--;
+        }
+        if (direction.equals("D")) {
+            newrow++;
+        }
+        if (direction.equals("L")) {
+            newcolumn--;
+        }
+        if (direction.equals("R")) {
+            newcolumn++;
+        }
+        if (newrow < 0 || newrow >= map.length || newcolumn < 0 || newcolumn >= map[0].length) {
+            return "BLOCKED";
+        }
+        row = newrow;
+        column = newcolumn;
+        moves++;
+        energy--;
+        if (energy<=0){
+            energy=0;
+            status="DEFEAT";
+            return "DEFEAT";
+        }
+        if (map[row][column]=='R'){
+            collectedRelics++;
+            map[row][column]='.';
+        }
+        if (map[row][column]=='H'){
+            energy-=2;
+            if (energy<0){
+                energy=0;
+            }
+        }
+        if (map[row][column]=='C') {
+            energy += 5;
+            if (energy > maxEnergy) {
+                energy = maxEnergy;
+            }
+            map[row][column]='.';
+        }
+        if (energy==0){
+            status="DEFEAT";
+            return "DEFEAT";
+        }
+        if (map[row][column]=='X') {
+            if (collectedRelics==requiredRelics){
+                status="VICTORY";
+                return "VICTORY";
+            }
+            else{
+                status="ABANDONED";
+                return "ABANDONED";
+            }
+        }
+        return "MOVED";
+    }
+
     public char[][] getMap() {
         char[][] copy = new char[map.length][];
         for (int i = 0; i < map.length; i++) {
