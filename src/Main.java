@@ -10,6 +10,7 @@ public class Main {
             String choose = s.nextLine().trim();
             if (choose.equals("1")) {
                 System.out.println("Welcome to the New Game");
+                System.out.println("The purpose of the game is to collect 3 relics and find the exit");
                 System.out.println("The meaning of the symbols:");
                 System.out.println("@: Player\nS: Start\nX: Exit\nR: Relic\nH: Hazard\nC: Cache");
 
